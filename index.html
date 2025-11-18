@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ATM / Bank Kiosk UI</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- PIN Login -->
+  <section id="pinPage" class="screen active">
+    <div class="card small">
+      <h2>Welcome</h2>
+      <p>Enter your 4-digit PIN to continue</p>
+      <input id="pinInput" type="password" inputmode="numeric" maxlength="4" placeholder="• • • •" />
+      <div class="row">
+        <button id="pinBtn" class="primary">Submit</button>
+        <button onclick="resetApp()" class="ghost">Reset</button>
+      </div>
+      <p id="pinMsg" class="msg"></p>
+    </div>
+  </section>
+
+  <!-- Main Home / Dashboard -->
+  <section id="homePage" class="screen">
+    <div class="layout">
+      <div class="left">
+        <div class="top-row">
+          <h1>Select Service</h1>
+          <div class="mini-balance">Balance: <span id="miniBalance">₹0</span></div>
+        </div>
+
+        <div class="tiles">
+          <div class="tile" onclick="openPage('depositPage')">
+            <div class="icon">💵</div>
+            <div class="title">Cash Deposit</div>
+          </div>
+
+          <div class="tile" onclick="openPage('withdrawPage')">
+            <div class="icon">🏧</div>
+            <div class="title">Cash Withdrawal</div>
+          </div>
+
+          <div class="tile" onclick="openPage('cardlessPage')">
+            <div class="icon">📲</div>
+            <div class="title">Cardless Cash Withdrawal</div>
+          </div>
+
+          <div class="tile" onclick="openPage('balancePage')">
+            <div class="icon">📊</div>
+            <div class="title">Check Balance</div>
+          </div>
+
+          <div class="tile" onclick="openPage('loanPage')">
+            <div class="icon">🏦</div>
+            <div class="title">Loan Repayment</div>
+          </div>
+
+          <div class="tile" onclick="openPage('activatePage')">
+            <div class="icon">🔒</div>
+            <div class="title">Activate ABA Card</div>
+          </div>
+
+          <div class="tile" onclick="openPage('dealerPage')">
+            <div class="icon">🤝</div>
+            <div class="title">Service for Dealers</div>
+          </div>
+
+          <div class="tile wide" onclick="openPage('transferPage')">
+            <div class="icon">📤</div>
+            <div class="title">Money Transfer</div>
+          </div>
+        </div>
+
+        <div class="foot">
+          <button class="secondary" onclick="openPage('historyPage')">Transaction History</button>
+          <button class="ghost" onclick="logout()">Logout</button>
+        </div>
+      </div>
+
+      <div class="right">
+        <!-- Right promotional / phone panel -->
+        <div class="promo-card">
+          <h3>Send money abroad</h3>
+          <p>Instantly via ABA Mobile — secure & fast</p>
+          <div class="phone-mock">
+            <div class="pm-header">ABA Mobile</div>
+            <div class="pm-body">
+              <div class="pm-line">Transfer ₹5000 to +91-98xxxxxx</div>
+              <div class="pm-line small">Status: Ready</div>
+            </div>
+            <div class="pm-cta">Open App</div>
+          </div>
+        </div>
+
+        <div class="info-card">
+          <h4>Quick Tips</h4>
+          <ul>
+            <li>Keep your PIN secret</li>
+            <li>Check balance often</li>
+            <li>Use cardless when no card</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Deposit Page -->
+  <section id="depositPage" class="screen small-screen">
+    <div class="card">
+      <h2>Cash Deposit</h2>
+      <p>Enter amount to deposit</p>
+      <input id="depositAmt" type="number" placeholder="Amount (₹)" />
+      <div class="row">
+        <button class="primary" onclick="doDeposit()">Deposit</button>
+        <button class="ghost" onclick="backHome()">Back</button>
+      </div>
+      <p id="depositMsg" class="msg"></p>
+    </div>
+  </section>
+
+  <!-- Withdraw Page -->
+  <section id="withdrawPage" class="screen small-screen">
+    <div class="card">
+      <h2>Cash Withdrawal</h2>
+      <p>Enter amount to withdraw</p>
+      <input id="withdrawAmt" type="number" placeholder="Amount (₹)" />
+      <div class="row">
+        <button class="primary" onclick="doWithdraw()">Withdraw</button>
+        <button class="ghost" onclick="backHome()">Back</button>
+      </div>
+      <p id="withdrawMsg" class="msg"></p>
+    </div>
+  </section>
+
+  <!-- Cardless Cash -->
+  <section id="cardlessPage" class="screen small-screen">
+    <div class="card">
+      <h2>Cardless Cash Withdrawal</h2>
+      <p>Enter mobile number to receive code</p>
+      <input id="cardlessMobile" type="tel" placeholder="Mobile number" />
+      <div class="row">
+        <button class="primary" onclick="sendCardless()">Send Code</button>
+        <button class="ghost" onclick="backHome()">Back</button>
+      </div>
+      <p id="cardlessMsg" class="msg"></p>
+    </div>
+  </section>
+
+  <!-- Balance Page -->
+  <section id="balancePage" class="screen small-screen">
+    <div class="card">
+      <h2>Your Current Balance</h2>
+      <h1 id="balanceValue" class="big">₹0</h1>
+      <button class="ghost" onclick="backHome()">Back</button>
+    </div>
+  </section>
+
+  <!-- Loan Repayment -->
+  <section id="loanPage" class="screen small-screen">
+    <div class="card">
+      <h2>Loan Repayment</h2>
+      <input id="loanAmt" type="number" placeholder="Repayment amount (₹)" />
+      <div class="row">
+        <button class="primary" onclick="payLoan()">Pay</button>
+        <button class="ghost" onclick="backHome()">Back</button>
+      </div>
+      <p id="loanMsg" class="msg"></p>
+    </div>
+  </section>
+
+  <!-- Activate Card -->
+  <section id="activatePage" class="screen small-screen">
+    <div class="card">
+      <h2>Activate Card</h2>
+      <input id="cardNumber" type="text" placeholder="Enter card number" />
+      <div class="row">
+        <button class="primary" onclick="activateCard()">Activate</button>
+        <button class="ghost" onclick="backHome()">Back</button>
+      </div>
+      <p id="activateMsg" class="msg"></p>
+    </div>
+  </section>
+
+  <!-- Dealers -->
+  <section id="dealerPage" class="screen small-screen">
+    <div class="card">
+      <h2>Service for Dealers</h2>
+      <p>Enter dealer ID to check service options</p>
+      <input id="dealerId" type="text" placeholder="Dealer ID" />
+      <div class="row">
+        <button class="primary" onclick="dealerService()">Check</button>
+        <button class="ghost" onclick="backHome()">Back</button>
+      </div>
+      <p id="dealerMsg" class="msg"></p>
+    </div>
+  </section>
+
+  <!-- Money Transfer -->
+  <section id="transferPage" class="screen small-screen">
+    <div class="card">
+      <h2>Money Transfer</h2>
+      <input id="toAccount" type="text" placeholder="Recipient account / phone" />
+      <input id="transferAmt" type="number" placeholder="Amount (₹)" />
+      <div class="row">
+        <button class="primary" onclick="doTransfer()">Transfer</button>
+        <button class="ghost" onclick="backHome()">Back</button>
+      </div>
+      <p id="transferMsg" class="msg"></p>
+    </div>
+  </section>
+
+  <!-- Transaction History -->
+  <section id="historyPage" class="screen small-screen">
+    <div class="card">
+      <h2>Transaction History</h2>
+      <div id="historyList" class="history"></div>
+      <button class="ghost" onclick="backHome()">Back</button>
+      <button class="secondary" onclick="clearHistory()">Clear History</button>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
